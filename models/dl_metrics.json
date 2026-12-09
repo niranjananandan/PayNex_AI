@@ -1,0 +1,11 @@
+{
+  "model": "LSTM (2-layer)",
+  "lookback_days": 30,
+  "forecast_horizon_days": 30,
+  "train_sequences": 552,
+  "test_sequences": 146,
+  "epochs_trained": 11,
+  "test_mae": 96.73,
+  "test_rmse": 122.53,
+  "projected_30d_total_inflow": 5437.37
+}
