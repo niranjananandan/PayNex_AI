@@ -8,7 +8,7 @@ import pandas as pd
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 
-from src.config import DB_HOST, DB_NAME, DB_PASSWORD, DB_PORT, DB_USER, SQL_DIR
+from Database.config import DB_HOST, DB_NAME, DB_PASSWORD, DB_PORT, DB_USER, SQL_DIR
 
 
 def _build_connection_url(include_db: bool = True) -> str:

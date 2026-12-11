@@ -11,10 +11,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 # Directory paths
-DATA_RAW_DIR = BASE_DIR / "data" / "raw"
-DATA_PROCESSED_DIR = BASE_DIR / "data" / "processed"
-MODELS_DIR = BASE_DIR / "models"
-SQL_DIR = BASE_DIR / "sql"
+DATA_RAW_DIR = BASE_DIR / "Data" / "raw"
+DATA_PROCESSED_DIR = BASE_DIR / "Data" / "processed"
+MODELS_DIR = BASE_DIR / "Models"
+SQL_DIR = BASE_DIR / "Database"
 
 # MySQL Database Settings
 DB_HOST = os.getenv("DB_HOST", "localhost")

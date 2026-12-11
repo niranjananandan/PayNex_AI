@@ -15,8 +15,8 @@ from tensorflow.keras.callbacks import EarlyStopping
 from tensorflow.keras.layers import Dense, Dropout, Input, LSTM
 from tensorflow.keras.models import Sequential
 
-from src.config import DATA_PROCESSED_DIR, MODELS_DIR
-from src.db import get_engine, read_query
+from Database.config import DATA_PROCESSED_DIR, MODELS_DIR
+from Database.db import get_engine, read_query
 
 LOOKBACK_DAYS = 30
 FORECAST_HORIZON = 30

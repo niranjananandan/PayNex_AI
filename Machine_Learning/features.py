@@ -2,8 +2,8 @@
 
 import pandas as pd
 
-from src.config import DATA_PROCESSED_DIR
-from src.db import read_query
+from Database.config import DATA_PROCESSED_DIR
+from Database.db import read_query
 
 FEATURE_QUERY = """
 SELECT

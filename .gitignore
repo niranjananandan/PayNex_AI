@@ -34,16 +34,16 @@ env/
 .ipynb_checkpoints/
 
 # Data & Large Artifacts (keep folder structure via .gitkeep)
-data/raw/*.csv
-data/raw/*.xlsx
-data/processed/*.csv
-data/processed/*.parquet
+Data/raw/*.csv
+Data/raw/*.xlsx
+Data/processed/*.csv
+Data/processed/*.parquet
 
-# Trained Models (optional: remove if you want to track small models in Git)
-models/*.joblib
-models/*.pkl
-models/*.keras
-models/*.h5
+# Trained Models
+Models/*.joblib
+Models/*.pkl
+Models/*.keras
+Models/*.h5
 
 # IDE & OS
 .vscode/

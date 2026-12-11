@@ -3,7 +3,7 @@
 An end-to-end intermediate-level FinTech Data Science & Business Intelligence system that predicts B2B invoice payment delays, estimates delay duration, forecasts 30-day cash inflows using Deep Learning, and surfaces actionable insights via **Streamlit** and **Power BI** backed by **MySQL**.
 
 ## Tech Stack
-- **Database:** MySQL (`SQLAlchemy` + `PyMySQL`) with normalized schema & analytical views
+- **Database:** MySQL with normalized schema & analytical views
 - **Language:** Python 3.13
 - **Machine Learning:** Scikit-Learn, XGBoost, SHAP (Explainable AI)
 - **Deep Learning:** TensorFlow / Keras (2-layer LSTM Cash Flow Forecasting)
@@ -21,16 +21,17 @@ An end-to-end intermediate-level FinTech Data Science & Business Intelligence sy
 ## Project Structure
 ```text
 PayNex_AI/
-├── .streamlit/         # Streamlit FinTech theme config
-├── app/                # Multi-page Streamlit application
-├── data/
+├── Database/           # MySQL schema, views, config, DB connector & data ingestion
+├── Machine_Learning/   # Feature engineering, RF/XGBoost training, SHAP & inference
+├── Deep_Learning/      # 2-layer LSTM cash flow forecasting
+├── Streamlit_App/      # Multi-page interactive FinTech UI
+├── powerbi/            # Power BI (.pbix) 3-page Executive Dashboard
+├── Data/
 │   ├── raw/            # Raw Kaggle CSV (ignored in Git)
 │   └── processed/      # Cleaned CSV exports
+├── Models/             # Saved ML (.joblib), DL (.keras), and metrics JSON
 ├── Explain_PDF/        # Phase-by-phase study & viva PDFs (Phase 0 - Phase 7)
-├── models/             # Saved ML (.joblib), DL (.keras), and metrics JSON
-├── powerbi/            # Power BI (.pbix) 3-page Executive Dashboard
-├── sql/                # MySQL schema.sql & analytical views.sql
-├── src/                # Modular Python pipeline (config, db, ingest, features, train_ml, train_dl, predict)
+├── .streamlit/         # Streamlit FinTech theme config
 ├── .env.example        # Environment variable template
 ├── requirements.txt    # Python dependencies
 └── README.md
@@ -47,15 +48,15 @@ PayNex_AI/
    - Copy `.env.example` to `.env` and set your MySQL `DB_PASSWORD`.
 3. **Initialize MySQL, Ingest Data & Train Models**
    ```powershell
-   python -m src.db
-   python -m src.ingest
-   python -m src.features
-   python -m src.train_ml
-   python -m src.train_dl
+   python -m Database.db
+   python -m Database.ingest
+   python -m Machine_Learning.features
+   python -m Machine_Learning.train_ml
+   python -m Deep_Learning.train_dl
    ```
 4. **Launch Streamlit App**
    ```powershell
-   streamlit run app/streamlit_app.py
+   streamlit run Streamlit_App/streamlit_app.py
    ```
 5. **Open Power BI Dashboard**
    - Open `powerbi/PayNex_AI_Dashboard.pbix` in Power BI Desktop.

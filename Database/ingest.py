@@ -6,8 +6,8 @@ from pathlib import Path
 import pandas as pd
 from sqlalchemy import text
 
-from src.config import DATA_PROCESSED_DIR, DATA_RAW_DIR
-from src.db import get_engine, init_database
+from Database.config import DATA_PROCESSED_DIR, DATA_RAW_DIR
+from Database.db import get_engine, init_database
 
 DEFAULT_RAW_FILE = DATA_RAW_DIR / "WA_Fn-UseC_-Accounts-Receivable.csv"
 

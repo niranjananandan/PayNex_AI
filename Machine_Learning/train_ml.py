@@ -21,9 +21,9 @@ from sklearn.preprocessing import StandardScaler
 from sqlalchemy import text
 from xgboost import XGBClassifier, XGBRegressor
 
-from src.config import DATA_PROCESSED_DIR, MODELS_DIR
-from src.db import get_engine
-from src.features import build_features, get_feature_columns
+from Database.config import DATA_PROCESSED_DIR, MODELS_DIR
+from Database.db import get_engine
+from Machine_Learning.features import build_features, get_feature_columns
 
 
 def assign_risk_level(prob: float) -> str:

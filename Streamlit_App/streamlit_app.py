@@ -14,9 +14,9 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from src.config import DB_NAME, MODELS_DIR
-from src.db import read_query, test_connection
-from src.predict import (
+from Database.config import DB_NAME, MODELS_DIR
+from Database.db import read_query, test_connection
+from Machine_Learning.predict import (
     get_customer_list,
     predict_batch_dataframe,
     predict_single_invoice,

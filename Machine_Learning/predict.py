@@ -11,8 +11,8 @@ import shap
 from sklearn.pipeline import Pipeline
 from sqlalchemy import text
 
-from src.config import MODELS_DIR
-from src.db import get_engine, read_query
+from Database.config import MODELS_DIR
+from Database.db import get_engine, read_query
 
 
 @lru_cache(maxsize=1)
