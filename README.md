@@ -8,7 +8,7 @@ An end-to-end intermediate-level FinTech Data Science & Business Intelligence sy
 - **Machine Learning:** Scikit-Learn, XGBoost, SHAP (Explainable AI)
 - **Deep Learning:** TensorFlow / Keras (2-layer LSTM Cash Flow Forecasting)
 - **Interactive App:** Streamlit + Plotly (5-page FinTech UI)
-- **Business Intelligence:** Power BI Desktop (`powerbi/PayNex_AI_Dashboard.pbix`)
+- **Business Intelligence:** Power BI Desktop (`PowerBI/PayNex_AI_Dashboard.pbix`)
 - **Version Control:** Git & GitHub
 
 ## Key Results (Observed on Test Set)
@@ -25,7 +25,7 @@ PayNex_AI/
 ├── Machine_Learning/   # Feature engineering, RF/XGBoost training, SHAP & inference
 ├── Deep_Learning/      # 2-layer LSTM cash flow forecasting
 ├── Streamlit_App/      # Multi-page interactive FinTech UI
-├── powerbi/            # Power BI (.pbix) 3-page Executive Dashboard
+├── PowerBI/            # Power BI (.pbix) 3-page Executive Dashboard
 ├── Data/
 │   ├── raw/            # Raw Kaggle CSV (ignored in Git)
 │   └── processed/      # Cleaned CSV exports
@@ -59,4 +59,4 @@ PayNex_AI/
    streamlit run Streamlit_App/streamlit_app.py
    ```
 5. **Open Power BI Dashboard**
-   - Open `powerbi/PayNex_AI_Dashboard.pbix` in Power BI Desktop.
+   - Open `PowerBI/PayNex_AI_Dashboard.pbix` in Power BI Desktop.
