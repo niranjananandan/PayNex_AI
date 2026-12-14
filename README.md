@@ -37,26 +37,66 @@ PayNex_AI/
 └── README.md
 ```
 
-## Setup & Run Instructions
-1. **Create Virtual Environment & Install Dependencies**
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
-   ```
-2. **Configure MySQL Credentials**
-   - Copy `.env.example` to `.env` and set your MySQL `DB_PASSWORD`.
-3. **Initialize MySQL, Ingest Data & Train Models**
-   ```powershell
-   python -m Database.db
-   python -m Database.ingest
-   python -m Machine_Learning.features
-   python -m Machine_Learning.train_ml
-   python -m Deep_Learning.train_dl
-   ```
-4. **Launch Streamlit App**
-   ```powershell
-   streamlit run Streamlit_App/streamlit_app.py
-   ```
-5. **Open Power BI Dashboard**
-   - Open `PowerBI/PayNex_AI_Dashboard.pbix` in Power BI Desktop.
+## Step-by-Step Guide to Run on Any Laptop (From GitHub)
+
+### Prerequisites
+- **Python 3.10+** (Tested on Python 3.13)
+- **MySQL Server 8.0+** (Running locally)
+- **Git**
+- **Power BI Desktop** *(Optional, to view the `.pbix` dashboard)*
+
+### 1. Clone the Repository
+```powershell
+git clone https://github.com/niranjananandan/PayNex_AI.git
+cd PayNex_AI
+```
+
+### 2. Create Virtual Environment & Install Packages
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+*(On macOS/Linux, activate with `source .venv/bin/activate`.)*
+
+### 3. Add the Dataset
+- Download **IBM Late Payment Histories** (`WA_Fn-UseC_-Accounts-Receivable.csv`) from Kaggle.
+- Place the CSV file inside:
+  ```text
+  Data/raw/WA_Fn-UseC_-Accounts-Receivable.csv
+  ```
+
+### 4. Configure MySQL Credentials (`.env`)
+```powershell
+Copy-Item .env.example .env
+```
+Open `.env` and set your local MySQL password:
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_mysql_password_here
+DB_NAME=paynex_ai
+```
+
+### 5. Initialize MySQL Database & Load Data
+```powershell
+python -m Database.db
+python -m Database.ingest
+```
+
+### 6. Run Feature Engineering, ML & Deep Learning Training
+```powershell
+python -m Machine_Learning.features
+python -m Machine_Learning.train_ml
+python -m Deep_Learning.train_dl
+```
+
+### 7. Launch the Streamlit Application
+```powershell
+streamlit run Streamlit_App/streamlit_app.py
+```
+Open **`http://localhost:8501`** in your browser.
+
+### 8. Open the Power BI Dashboard
+- Open `PowerBI/PayNex_AI_Dashboard.pbix` in **Power BI Desktop** and click **Home → Refresh** to sync with your local MySQL database.
